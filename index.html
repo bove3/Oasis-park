@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <title>حديقة الواحة</title>
@@ -15,11 +16,39 @@
             background-color: #f4f6f9;
             color: #333;
             transition: background-color 0.3s, color 0.3s;
+            line-height: 1.6;
         }
 
         .dark-mode {
             background-color: #121212;
             color: #f0f0f0;
+        }
+
+        .btn-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 1000;
+        }
+
+        .theme-btn, .lang-btn {
+            padding: 10px 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #fff;
+            color: #333;
+            transition: all 0.3s;
+        }
+
+        .dark-mode .theme-btn,
+        .dark-mode .lang-btn {
+            background-color: #1f1f2e;
+            color: #fff;
+            border-color: #444;
         }
 
         .hero {
@@ -38,11 +67,18 @@
             background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('حديقه مسائيه.jpg') no-repeat center center / cover;
         }
 
-        .hero h1 { font-size: 3rem; margin-bottom: 10px; }
-        .hero p { font-size: 1.2rem; margin-bottom: 20px; }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+        }
 
         .start-btn {
-            padding: 12px 25px;
+            padding: 12px 30px;
             font-size: 1rem;
             border: none;
             border-radius: 5px;
@@ -52,50 +88,43 @@
             color: white;
         }
 
-        .start-btn:hover { background-color: #218838; }
-
-        .btn-container {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            z-index: 1000;
+        .start-btn:hover {
+            background-color: #218838;
         }
 
-        .theme-btn, .lang-btn {
-            padding: 10px 15px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            background-color: #333;
-            color: white;
+        #booking-section {
+            padding: 60px 20px;
+            background-color: #eef2f5; 
+            text-align: center;
+            min-height: 100vh;
             transition: background-color 0.3s;
         }
 
-        .theme-btn:hover, .lang-btn:hover { background-color: #555; }
-
-        #booking-section {
-            padding: 80px 20px;
-            background-color: #fff;
-            text-align: center;
-            min-height: 100vh;
+        .dark-mode #booking-section {
+            background-color: #161922; 
         }
 
-        .dark-mode #booking-section { background-color: #1a1a2e; }
+        h2 {
+            margin-bottom: 10px;
+            font-size: 2rem;
+        }
 
         form {
             max-width: 500px;
             margin: 30px auto;
             padding: 30px;
-            background-color: #f9f9f9;
+            background-color: #fff;
             border-radius: 8px;
             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: right;
+        }
+
+        [dir="ltr"] form {
+            text-align: left;
         }
 
         .dark-mode form {
-            background-color: #252538;
+            background-color: #202430;
             box-shadow: 0 4px 6px rgba(0,0,0,0.3);
         }
 
@@ -104,23 +133,43 @@
             margin-top: 15px;
             margin-bottom: 5px;
             font-weight: bold;
-            text-align: right;
         }
-
-        [dir="ltr"] label { text-align: left; }
 
         select, input {
             width: 100%;
-            padding: 10px;
+            padding: 12px;
             border: 1px solid #ccc;
             border-radius: 4px;
             margin-bottom: 10px;
+            background-color: #fff;
+            color: #333;
         }
 
-        .dark-mode select, .dark-mode input {
-            background-color: #1a1a2e;
+        .dark-mode select,
+        .dark-mode input {
+            background-color: #161922;
             color: #fff;
             border-color: #444;
+        }
+
+        .visitor-box {
+            border-top: 1px dashed #ddd;
+            margin-top: 10px;
+            padding-top: 10px;
+        }
+
+        .dark-mode .visitor-box {
+            border-color: #444;
+        }
+
+        select option.sold-out {
+            color: #999;
+            background-color: #e9e9e9;
+        }
+
+        .dark-mode select option.sold-out {
+            color: #666;
+            background-color: #2a2f3d;
         }
 
         button[type="submit"] {
@@ -133,16 +182,20 @@
             font-size: 1rem;
             cursor: pointer;
             margin-top: 20px;
+            transition: background-color 0.3s;
         }
 
-        button[type="submit"]:hover:not(:disabled) { background-color: #218838; }
+        button[type="submit"]:hover:not(:disabled) {
+            background-color: #218838;
+        }
+
         button[type="submit"]:disabled {
-            background-color: #6c757d;
+            background-color: #ccc;
             cursor: not-allowed;
-            opacity: 0.6;
         }
     </style>
 </head>
+
 <body>
 
     <div class="btn-container">
@@ -151,38 +204,42 @@
     </div>
 
     <div class="hero" id="hero-section">
-        <h1 data-ar="مرحباً بكم في في حديقة الواحة" data-en="Welcome to Oasis Park">مرحباً بكم في حديقة الواحة</h1>
+        <h1 data-ar="مرحباً بكم في حديقة الواحة" data-en="Welcome to Oasis Park">مرحباً بكم في حديقة الواحة</h1>
         <p data-ar="بادر للحجز لاستكشاف فعالياتنا وتجربتها" data-en="Book now to explore and experience our attractions">بادر للحجز لاستكشاف فعالياتنا وتجربتها</p>
         <button class="start-btn" onclick="startBooking()" data-ar="بدء التسجيل والحجز" data-en="Start Booking">بدء التسجيل والحجز</button>
     </div>
 
     <section id="booking-section" style="display: none;">
         <h2 data-ar="نموذج التسجيل والحجز" data-en="Booking Form">نموذج التسجيل والحجز</h2>
-        <p style="margin-top: 5px;" data-ar="يرجى إدخال البيانات لإتمام الحجز" data-en="Please enter your details to complete the booking">يرجى إدخال البيانات لإتمام الحجز</p>
+        <p data-ar="ادخل بياناتك للحجز" data-en="Enter your details for booking">ادخل بياناتك للحجز</p>
 
         <form id="booking-form">
-            <label for="people-count" data-ar="عدد الأشخاص:" data-en="Number of People:">عدد الأشخاص:</label>
-            <select id="people-count" required onchange="generateCompanionFields()">
+            <label for="people-count" data-ar="عدد الزوار:" data-en="Number of Visitors:">عدد الزوار:</label>
+            <select id="people-count" required onchange="generateVisitorFields()">
                 <option value="" data-ar="اختر العدد..." data-en="Select number...">اختر العدد...</option>
-                <option value="1" data-ar="شخص واحد" data-en="1 Person">شخص واحد</option>
-                <option value="2" data-ar="شخصان" data-en="2 People">شخصان</option>
-                <option value="3" data-ar="٣ أشخاص" data-en="3 People">٣ أشخاص</option>
-                <option value="4" data-ar="٤ أشخاص" data-en="4 People">٤ أشخاص</option>
+                <option value="1" data-ar="زائر" data-en="Visitor">زائر</option>
+                <option value="2" data-ar="زائران" data-en="2 Visitors">زائران</option>
+                <option value="3" data-ar="٣ زوار" data-en="3 Visitors">٣ زوار</option>
+                <option value="4" data-ar="٤ زوار" data-en="4 Visitors">٤ زوار</option>
             </select>
 
-            <div id="companions-container"></div>
+            <div id="visitors-container"></div>
+
+            <label for="visitor-email" data-ar="البريد الإلكتروني:" data-en="Email Address:">البريد الإلكتروني:</label>
+            <input type="email" id="visitor-email" placeholder="example@mail.com" required>
+
+            <label for="visitor-phone" data-ar="رقم الجوال:" data-en="Phone Number:">رقم الجوال:</label>
+            <input type="tel" id="visitor-phone" placeholder="05xxxxxxxx" required>
+
+            <label for="date-input" data-ar="تاريخ الحضور:" data-en="Visit Date:">تاريخ الحضور:</label>
+            <input type="date" id="date-input" required>
 
             <label for="park-select" data-ar="اختر الحديقة:" data-en="Select Park:">اختر الحديقة:</label>
-            <select id="park-select" required onchange="updateTickets()">
+            <select id="park-select" required onchange="updateGardenAvailability()">
                 <option value="" data-ar="اختر الحديقة..." data-en="Select park...">اختر الحديقة...</option>
-                <option value="jungle" data-ar="حديقة الأدغال (متاحة)" data-en="Jungle Park (Available)">حديقة الأدغال (متاحة)</option>
-                <option value="water" style="color: #888;" data-ar="حديقة مائية (مباعة بالكامل)" data-en="Water Park (Sold Out)">حديقة مائية (مباعة بالكامل)</option>
-                <option value="snow" data-ar="حديقة ثلجية (تذكرتان كحد أقصى)" data-en="Snow Park (2 tickets max)">حديقة ثلجية (تذكرتان كحد أقصى)</option>
-            </select>
-
-            <label for="ticket-count" data-ar="عدد التذاكر:" data-en="Number of Tickets:">عدد التذاكر:</label>
-            <select id="ticket-count" required disabled>
-                <option value="" data-ar="اختر الحديقة أولاً..." data-en="Select park first...">اختر الحديقة أولاً...</option>
+                <option value="jungle" data-ar="حديقة الأدغال" data-en="Jungle Park">حديقة الأدغال</option>
+                <option value="water" data-ar="حديقة مائية" data-en="Water Park">حديقة مائية</option>
+                <option value="snow" data-ar="حديقة ثلجية" data-en="Snow Park">حديقة ثلجية</option>
             </select>
 
             <button type="submit" id="submit-btn" disabled data-ar="إتمام الحجز" data-en="Complete Booking">إتمام الحجز</button>
@@ -228,8 +285,8 @@
             const langBtn = document.getElementById('lang-btn');
             langBtn.textContent = currentLang === 'ar' ? '🌐 English' : '🌐 العربية';
 
-            generateCompanionFields();
-            updateTickets();
+            generateVisitorFields();
+            updateGardenAvailability();
         }
 
         function startBooking() {
@@ -243,73 +300,87 @@
             }
         }
 
-        function generateCompanionFields() {
+        function generateVisitorFields() {
             const count = parseInt(document.getElementById('people-count').value) || 0;
-            const container = document.getElementById('companions-container');
+            const container = document.getElementById('visitors-container');
             container.innerHTML = '';
 
             for (let i = 1; i <= count; i++) {
-                const labelText = currentLang === 'ar' ? `اسم المرافق ${i}:` : `Companion ${i} Name:`;
+                const visitorDiv = document.createElement('div');
+                visitorDiv.className = 'visitor-box';
+                const labelText = currentLang === 'ar' ? (i === 1 ? 'اسم الزائر:' : `اسم الزائر ${i}:`) : (i === 1 ? 'Visitor Name:' : `Visitor ${i} Name:`);
                 const placeholder = currentLang === 'ar' ? 'الاسم الكامل' : 'Full Name';
-                container.innerHTML += `
+                
+                visitorDiv.innerHTML = `
                     <label>${labelText}</label>
-                    <input type="text" id="name-${i}" placeholder="${placeholder}" required>
+                    <input type="text" id="visitor-name-${i}" placeholder="${placeholder}" required>
                 `;
+                container.appendChild(visitorDiv);
             }
-
-            if (count > 0) {
-                const emailLabel = currentLang === 'ar' ? 'البريد الإلكتروني:' : 'Contact Email:';
-                const phoneLabel = currentLang === 'ar' ? 'رقم الهاتف:' : 'Contact Phone:';
-                container.innerHTML += `
-                    <label>${emailLabel}</label>
-                    <input type="email" id="email" placeholder="example@mail.com" required>
-                    <label>${phoneLabel}</label>
-                    <input type="tel" id="phone" placeholder="05xxxxxxxx" required>
-                `;
-            }
-            updateTickets();
+            updateGardenAvailability();
         }
 
-        function updateTickets() {
-            const park = document.getElementById('park-select').value;
-            const ticketSelect = document.getElementById('ticket-count');
+        function updateGardenAvailability() {
+            const count = parseInt(document.getElementById('people-count').value) || 0;
+            const parkSelect = document.getElementById('park-select');
             const submitBtn = document.getElementById('submit-btn');
 
-            ticketSelect.innerHTML = currentLang === 'ar' ? '<option value="">اختر التذاكر...</option>' : '<option value="">Select tickets...</option>';
-            ticketSelect.disabled = !park;
-            submitBtn.disabled = true;
+            Array.from(parkSelect.options).forEach(opt => {
+                if (opt.value === "") return;
+                opt.disabled = false;
+                opt.classList.remove('sold-out');
+            });
 
-            if (park === 'jungle') {
-                for (let i = 1; i <= 4; i++) {
-                    const opt = document.createElement('option');
-                    opt.value = i;
-                    opt.textContent = i === 1 ? (currentLang === 'ar' ? '1 تذكرة' : '1 Ticket') : (currentLang === 'ar' ? `${i} تذاكر` : `${i} Tickets`);
-                    ticketSelect.appendChild(opt);
-                }
-            } else if (park === 'water') {
-                const opt = document.createElement('option');
-                opt.value = 'soldout';
-                opt.textContent = currentLang === 'ar' ? 'مباعة بالكامل' : 'Sold Out';
-                ticketSelect.appendChild(opt);
-                ticketSelect.disabled = true;
-            } else if (park === 'snow') {
-                for (let i = 1; i <= 2; i++) {
-                    const opt = document.createElement('option');
-                    opt.value = i;
-                    opt.textContent = i === 1 ? (currentLang === 'ar' ? '1 تذكرة' : '1 Ticket') : (currentLang === 'ar' ? 'تذكرتان' : '2 Tickets');
-                    ticketSelect.appendChild(opt);
+            if (count > 2) {
+                const waterOption = parkSelect.querySelector('option[value="water"]');
+                if (waterOption) {
+                    waterOption.disabled = true;
+                    waterOption.classList.add('sold-out');
                 }
             }
+
+            if (count > 1) {
+                const snowOption = parkSelect.querySelector('option[value="snow"]');
+                if (snowOption) {
+                    snowOption.disabled = true;
+                    snowOption.classList.add('sold-out');
+                }
+            }
+
+            const selectedOpt = parkSelect.options[parkSelect.selectedIndex];
+            submitBtn.disabled = !parkSelect.value || (selectedOpt && selectedOpt.disabled);
         }
 
-        document.getElementById('ticket-count').addEventListener('change', function() {
-            document.getElementById('submit-btn').disabled = !this.value || this.value === 'soldout';
+        document.getElementById('park-select').addEventListener('change', function() {
+            const submitBtn = document.getElementById('submit-btn');
+            const selectedOpt = this.options[this.selectedIndex];
+            submitBtn.disabled = !this.value || (selectedOpt && selectedOpt.disabled);
         });
 
+        // حفظ البيانات والانتقال إلى صفحة التأكيد
         document.getElementById('booking-form').addEventListener('submit', function(e) {
             e.preventDefault();
-            alert(currentLang === 'ar' ? 'تم تأكيد الحجز بنجاح!' : 'Booking Confirmed!');
+
+            const peopleCount = document.getElementById('people-count').value;
+            const visitors = [];
+            for (let i = 1; i <= peopleCount; i++) {
+                visitors.push(document.getElementById(`visitor-name-${i}`).value);
+            }
+
+            const bookingData = {
+                peopleCount: peopleCount,
+                visitors: visitors,
+                email: document.getElementById('visitor-email').value,
+                phone: document.getElementById('visitor-phone').value,
+                date: document.getElementById('date-input').value,
+                park: document.getElementById('park-select').options[document.getElementById('park-select').selectedIndex].text,
+                confirmationCode: 'OASIS-' + Math.floor(100000 + Math.random() * 900000)
+            };
+
+            localStorage.setItem('bookingDetails', JSON.stringify(bookingData));
+            window.location.href = 'confirmation.html';
         });
     </script>
 </body>
+
 </html>
