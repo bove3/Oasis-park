@@ -43,7 +43,7 @@ function updateLanguageText() {
 function startBooking() {
     const hero = document.getElementById('hero-section');
     const section = document.getElementById('booking-section');
-    
+
     if (hero) hero.style.display = 'none';
     if (section) {
         section.style.display = 'block';
@@ -61,7 +61,7 @@ function generateVisitorFields() {
         visitorDiv.className = 'visitor-box';
         const labelText = currentLang === 'ar' ? (i === 1 ? 'اسم الزائر:' : `اسم الزائر ${i}:`) : (i === 1 ? 'Visitor Name:' : `Visitor ${i} Name:`);
         const placeholder = currentLang === 'ar' ? 'الاسم الكامل' : 'Full Name';
-        
+
         visitorDiv.innerHTML = `
             <label>${labelText}</label>
             <input type="text" id="visitor-name-${i}" placeholder="${placeholder}" required>
