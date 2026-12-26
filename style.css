@@ -1,0 +1,188 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+    color: #333;
+    transition: background-color 0.3s, color 0.3s;
+    line-height: 1.6;
+}
+
+.dark-mode {
+    background-color: #121212;
+    color: #f0f0f0;
+}
+
+.btn-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 1000;
+}
+
+.theme-btn, .lang-btn {
+    padding: 10px 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: #fff;
+    color: #333;
+    transition: all 0.3s;
+}
+
+.dark-mode .theme-btn,
+.dark-mode .lang-btn {
+    background-color: #1f1f2e;
+    color: #fff;
+    border-color: #444;
+}
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-align: center;
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('حديقه صباحيه.jpg') no-repeat center center / cover;
+    color: white;
+    padding: 20px;
+}
+
+.dark-mode .hero {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('حديقه مسائيه.jpg') no-repeat center center / cover;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+}
+
+.start-btn {
+    padding: 12px 30px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    background-color: #28a745;
+    color: white;
+}
+
+.start-btn:hover {
+    background-color: #218838;
+}
+
+#booking-section {
+    padding: 60px 20px;
+    background-color: #eef2f5; 
+    text-align: center;
+    min-height: 100vh;
+    transition: background-color 0.3s;
+}
+
+.dark-mode #booking-section {
+    background-color: #161922; 
+}
+
+h2 {
+    margin-bottom: 10px;
+    font-size: 2rem;
+}
+
+form {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    text-align: right;
+}
+
+[dir="ltr"] form {
+    text-align: left;
+}
+
+.dark-mode form {
+    background-color: #202430;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+select, input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    background-color: #fff;
+    color: #333;
+}
+
+.dark-mode select,
+.dark-mode input {
+    background-color: #161922;
+    color: #fff;
+    border-color: #444;
+}
+
+.visitor-box {
+    border-top: 1px dashed #ddd;
+    margin-top: 10px;
+    padding-top: 10px;
+}
+
+.dark-mode .visitor-box {
+    border-color: #444;
+}
+
+select option.sold-out {
+    color: #999;
+    background-color: #e9e9e9;
+}
+
+.dark-mode select option.sold-out {
+    color: #666;
+    background-color: #2a2f3d;
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 12px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: background-color 0.3s;
+}
+
+button[type="submit"]:hover:not(:disabled) {
+    background-color: #218838;
+}
+
+button[type="submit"]:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
